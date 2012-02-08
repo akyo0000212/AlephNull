@@ -1,16 +1,51 @@
 # qbt - Quantopian Backtesting Services
 
-##Development Setup
-
-Install the necessary python libraries. Because there are dependencies between the various C packages that don't seem to be handled by ```pip install -r```. So, we provide a helper to install the libraries as listed in requirements.txt and requirements_dev.txt:
-
-	```
-	./ordered_pip.sh requirements_sci.txt #go get coffee, this will compile a heap of C/C++ code
-	./ordered_pip.sh requirements.txt
-	./ordered_pip.sh requirements_dev.txt
-	```
+##System Setup
 	
 You need to have zeromq installed - http://www.zeromq.org/intro:get-the-software. 
+
+Running
+-------
+
+Initial `virtualenv` setup::
+
+    $ mkvirtualenv qsim
+    $ workon qsim
+	#go get coffee, this will compile a heap of C/C++ code
+    $ ./etc/ordered_pip.sh requirements_sci.txt 
+	$ ./etc/ordered_pip.sh requirements.txt
+	#optionally
+	$ ./etc/ordered_pip.sh requirements_dev.txt
+
+
+Develop
+-------
+
+To run tests::
+
+    $ nosetests
+
+To build documentation::
+    
+    $ paver apidocs html
+    # outputs to docs/_build/html
+
+For an interactive shell::
+
+    $ paver ishell
+
+For coverage information::
+
+    $ paver coverage
+    # outputs to cover/index.html
+
+For line count::
+
+    $ paver sloccount
+
+For syntax checking::
+
+    $ paver pyflakes
 
 ### Tooling hints
 QBT relies heavily on scientific python components (numpy, scikit, pandas, matplotlib, ipython, etc). Tooling up can be a pain, and it often involves managing a configuration including your OS, c/c++/fortran compilers, python version, and versions of numerous modules. I've found the following tools absolutely indispensable: 
