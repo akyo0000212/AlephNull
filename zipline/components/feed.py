@@ -49,7 +49,7 @@ class Feed(Component):
 
     def do_work(self):
         # wait for synchronization reply from the host
-        socks = dict(self.poll.poll(self.heartbeat_timeout)) 
+        socks = dict(self.poll.poll(self.heartbeat_timeout))
 
         # TODO: Abstract this out, maybe on base component
         if self.control_in in socks and socks[self.control_in] == self.zmq.POLLIN:
@@ -151,7 +151,7 @@ class Feed(Component):
         cur_source = None
         earliest_source = None
         earliest_event = None
-        #iterate over the queues of events from all sources 
+        #iterate over the queues of events from all sources
         #(1 queue per datasource)
         for events in self.data_buffer.values():
             if len(events) == 0:
